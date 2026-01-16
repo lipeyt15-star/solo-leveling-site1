@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Solo Leveling Trainer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', sans-serif;
+    background: radial-gradient(circle at top, #0a0020, #000010);
+    color: #9efcff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ===== FUNDO ANIMADO ===== */
+.background-glow {
+    position: fixed;
+    inset: 0;
+    background: url("https://images.unsplash.com/photo-1549880338-65ddcdfd017b?q=80&w=1600") center/cover;
+    opacity: 0.15;
+    animation: pulse 6s infinite alternate;
+    z-index: -1;
+}
+
+@keyframes pulse {
+    from { filter: brightness(0.6); }
+    to { filter: brightness(1); }
+}
+
+/* ===== HEADER ===== */
+header {
+    padding: 20px;
+    text-align: center;
+    font-size: 28px;
+    text-shadow: 0 0 15px cyan;
+}
+
+/* ===== CARDS ===== */
+.card {
+    width: 340px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 16px;
+    border: 2px solid #4ff;
+    background: rgba(0,0,0,0.75);
+    box-shadow: 0 0 25px rgba(0,255,255,0.6);
+    animation: fadeIn 1s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== BOTÕES ===== */
+button, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 8px;
+    border: 1px solid #5ff;
+    background: black;
+    color: #7df9ff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00ffff;
+    color: black;
+    transform: scale(1.05);
+}
+
+/* ===== IMAGEM HERO ===== */
+.hero {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 0 20px cyan;
+}
+
+/* ===== RESULTADO ===== */
+#resultado {
+    line-height: 1.6;
+}
+
+/* ===== ANIMAÇÃO DE BRILHO ===== */
+.glow {
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px cyan; }
+    to { text-shadow: 0 0 20px cyan; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+
+<header class="glow">⚔️ SOLO LEVELING TRAINER ⚔️</header>
+
+<!-- Música de fundo -->
+<audio autoplay loop>
+    <!-- Coloque aqui sua música depois -->
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div id="inicio" class="card">
+    <img class="hero" src="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?q=80&w=1200">
+    <p>Entre na dungeon e evolua seu status.</p>
+    <button onclick="abrirConfig()">Iniciar Missão</button>
+</div>
+
+<div id="config" class="card hidden">
+    <img class="hero" src="https://images.unsplash.com/photo-1604079628040-94301bb21b91?q=80&w=1200">
+
+    <p>🎯 Objetivo:</p>
+    <select id="objetivo">
+        <option>Força</option>
+        <option>Resistência</option>
+        <option>Emagrecimento</option>
+    </select>
+
+    <p>📅 Dias por semana:</p>
+    <select id="dias">
+        <option>3</option>
+        <option>4</option>
+        <option>5</option>
+    </select>
+
+    <p>🧩 Divisão:</p>
+    <select id="divisao">
+        <option>PPL</option>
+        <option>Full Body</option>
+        <option>Upper / Lower</option>
+    </select>
+
+    <button onclick="gerarTreino()">Gerar Status</button>
+</div>
+
+<div id="resultado" class="card hidden"></div>
+
+<script>
+function abrirConfig() {
+    document.getElementById("inicio").classList.add("hidden");
+    document.getElementById("config").classList.remove("hidden");
+}
+
+function gerarTreino() {
+    const objetivo = document.getElementById("objetivo").value;
+    const dias = document.getElementById("dias").value;
+    const divisao = document.getElementById("divisao").value;
+
+    const treino = {
+        "Força": ["Supino 4x6", "Agachamento 5x5", "Terra 4x5"],
+        "Resistência": ["Circuito 4x", "Corrida 20min", "Corda"],
+        "Emagrecimento": ["HIIT 20min", "Escada", "Abdominal"]
+    };
+
+    let lista = treino[objetivo].map(e => `⚡ ${e}`).join("<br>");
+
+    document.getElementById("config").classList.add("hidden");
+    document.getElementById("resultado").classList.remove("hidden");
+
+    document.getElementById("resultado").innerHTML = `
+        <h3 class="glow">📊 STATUS GERADO</h3><br>
+        🎯 Objetivo: ${objetivo}<br>
+        📅 Frequência: ${dias}x por semana<br>
+        🧩 Divisão: ${divisao}<br><br>
+        ${lista}
+        <br><br>
+        <button onclick="location.reload()">Nova Missão</button>
+    `;
+}
+</script>
+
+</body>
+</html>
